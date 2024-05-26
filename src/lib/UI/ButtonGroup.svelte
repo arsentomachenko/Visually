@@ -8,6 +8,7 @@
   export let activeButtonId: string = ButtonIds[0];
   export let deactiveButtonIds: string[] = [''];
   export let flexGrow: boolean = false;
+  export let border: boolean = true;
 
   const dispatch = createEventDispatcher();
 
@@ -28,7 +29,9 @@
 </script>
 
 <div
-  class="flex justify-between rounded-[6px] bg-[#404040] border-2 border-[#505050] text-[12px] font-semibold h-[34px] shrink-0"
+  class={`flex justify-between rounded-[6px] bg-[#404040] ${
+    border ? 'border-2 border-[#505050]' : ''
+  } text-[12px] font-semibold h-[34px] shrink-0`}
   style={flexGrow ? 'flex-grow: 1;' : ''}
   on:click={(e) => {
     changeButtonColor(e);
